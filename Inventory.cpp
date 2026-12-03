@@ -20,9 +20,6 @@ Inventory::~Inventory() {
         }
         head = nullptr;
 }
-//This method must now dynamically allocate a new `Node` using new,
-//assign `bookPtr` to the node's `data`, and then traverse the list to
-//insert the node while maintaining alphabetical order by book title.
 
 // Add a book to the inventory (sorted by title alphabetically)
 void Inventory::addBook(Book* bookPtr) {
@@ -87,7 +84,6 @@ void Inventory::removeBook(const std::string& title) {
     } else {
         previous->next = current->next;
     }
-    delete current->data;
     delete current;
 }
 
